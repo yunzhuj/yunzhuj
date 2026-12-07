@@ -1,45 +1,20 @@
-## Hi, I'm Yun 👋
+### Hi, I'm Yun (Julia) Zhu 👋
 
-MS student at **Carnegie Mellon University** (School of Computer Science), graduating Dec 2026. Previously SDE intern on **AWS SageMaker Unified Studio** (AI Platform).
+MS student at **Carnegie Mellon University** (Software Network & System, Dec 2026). I build **LLM agents, LLM serving systems, and cloud infrastructure**: tools, skills and MCP servers for agents, KV-cache and multi-LoRA work in vLLM and SGLang, and scalable distributed services.
 
-I build infrastructure for running LLMs in production: **LLM serving**, **ML platforms**, and **agent runtimes**. I care about systems that stay correct under failure and benchmarks that actually measure what they claim to.
+- 🤖 **AWS — SDE Intern** (SageMaker Unified Studio): shipped an agent skill and tools on Bedrock AgentCore that turn natural-language requests into deployable infrastructure blueprints
+- ☁️ **eBay — Software Engineer Intern** (Cloud Infrastructure): built horizontally scalable microservices for distributed trace analysis (60K+ traces/day, 500+ service dependencies) that cut root-cause debugging time by 60%; my real-time dependency-tracing service was approved for org-wide integration into eBay's Sherlock monitoring
+- 🎓 **Teaching:** TA for Cloud Computing at CMU (Fall 2026)
+- 📫 **Reach me:** [LinkedIn](https://www.linkedin.com/in/zhuyunj)
 
----
+#### 📌 Featured projects
 
-### 🔧 Featured projects
+| Project | What it does | Stack |
+|---|---|---|
+| [**sglang-toolkv**](https://github.com/yunzhuj/sglang-toolkv) | Tool-aware KV-cache retention for agentic LLM serving. Cuts resume recomputation by 16–33% vs. LRU on 234 real agent traces. *(team project, CMU 11-768)* | Python, SGLang, LightGBM |
+| [**dynamic-multi-lora**](https://github.com/yunzhuj/dynamic-multi-lora) | Popularity-aware multi-LoRA serving: merges the hottest adapter into the base weights. 2.0× lower latency than vanilla multi-LoRA after traffic shifts. | Python, vLLM, FastAPI |
+| [**KIVI**](https://github.com/yunzhuj/KIVI) | Benchmarking and profiling KV-cache quantization. Traced a 2.2× decode slowdown to dequantization running outside the fused kernel. | PyTorch, CUDA/Triton |
 
-#### [Dynamic Multi-LoRA Serving on vLLM](https://github.com/yunzhuj/dynamic-multi-lora)
-Popularity-aware multi-LoRA serving on stock vLLM. The hottest adapter `H` is merged into the base weights, so its requests pay **zero LoRA overhead**. Every other adapter `C` is served as an exact delta LoRA `C − H`, because `(W + H) + (C − H) = W + C`.
-
-- **OpenAI-compatible router** with a sliding-window popularity tracker and a guarded switch policy (share threshold, margin, cooldown)
-- **Zero-downtime blue-green switching**: start the new vLLM profile, health-check it, promote it, then drain and stop the old one
-- **Results on A100**: matches a static pre-merged oracle under stable skew, gives **over 2× lower latency** than vanilla vLLM multi-LoRA after the hot adapter changes, and makes **0 vs. 3** spurious switches against a naive policy under fluctuating traffic
-
-`Python` `vLLM` `PyTorch` `FastAPI` `Modal`
-
-#### [Adaptive-Precision KV Cache + GPU Evaluation Pipeline (KIVI fork)](https://github.com/yunzhuj/KIVI)
-Position-based **8/4/2-bit mixed-precision KV cache** for Mistral-7B and Llama, built on top of KIVI, plus the infrastructure used to evaluate it.
-
-- **Cloud GPU evaluation pipeline on Modal** (A100/L40S): 9 LongBench tasks run as parallel per-task containers, with detached execution, persistent volumes and **crash-safe resume**
-- **One benchmark harness for FP16, KIVI and the adaptive cache**: warmup, fixed decode length, separate weight vs. KV memory, OOM-aware batch backoff
-- **Controlled 8K-context comparison**: memory is **0.73× FP16** (on par with KIVI-4bit), but decode is **2.2× slower**. Profiling traced the slowdown to the 8-bit segment falling back to unfused PyTorch dequantization.
-
-`Python` `PyTorch` `Hugging Face` `CUDA/Triton` `Modal`
-
----
-
-### 🛠 Tech
-
-**Languages** Python · Java · Go · C/C++ · SQL
-**LLM / ML systems** vLLM · PyTorch · Hugging Face · Modal · Amazon Bedrock · FastAPI
-**Cloud & infra** AWS · Kubernetes · Docker · Spring Boot · Kafka · Redis · Elasticsearch
-
-### 💼 Experience
-- **AWS**, SageMaker Unified Studio: AI-assisted infrastructure authoring and an evaluation framework for agent-generated blueprints (86% → 95% accuracy)
-- **eBay**, Cloud Infra: distributed trace analysis over 60K+ daily trace IDs, cutting root-cause debugging time by 60%
-- **GE Healthcare**: Kubernetes-deployed AI verification microservice
-- **Z.AI × Tsinghua KEG**: RAG system with dense retrieval, +71% retrieval accuracy
-
----
-
-📫 [LinkedIn](https://www.linkedin.com/in/zhuyunj/) · yunzhu@cs.cmu.edu
+#### 🧰 Tech
+**AI / LLM:** Python · PyTorch · vLLM · SGLang · FastAPI · Bedrock AgentCore · MCP
+**Infra:** Go · Java · Spring Boot · Kafka · RabbitMQ · Redis · Docker · Kubernetes · AWS · distributed tracing
